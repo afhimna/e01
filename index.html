@@ -62,27 +62,24 @@ body {
     cursor: pointer;
 }
 
-/* Tombol halaman utama */
-#home {
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    z-index: 10;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
+/* Tombol halaman utama (muncul di pelajaran terakhir) */
+.tombol-home {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 12px;
+    padding: 12px 26px;
     border: 1px solid var(--card-border);
-    border-radius: 50%;
+    border-radius: 12px;
     background: var(--btn-bg);
     color: var(--text);
-    font-size: 20px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
 }
-#home:active { opacity: 0.6; }
+.tombol-home:active { opacity: 0.6; }
 
 /* Judul */
 .judul {
@@ -226,7 +223,7 @@ body {
 /* Cetak: tampilkan semua pelajaran */
 @media print {
     body { background: #fff !important; color: #000; padding-bottom: 20px; }
-    #tema, #nav, #home { display: none !important; }
+    #tema, #nav, .tombol-home { display: none !important; }
     .kartu { display: block !important; break-inside: avoid; margin-bottom: 20px; animation: none; }
 }
 </style>
@@ -234,7 +231,6 @@ body {
 
 <body>
 
-<a id="home" href="https://afhimna.github.io/home" aria-label="Kembali ke halaman utama">🏠</a>
 <button id="tema" aria-label="Ganti mode terang/gelap">🌙</button>
 
 <div class="container" id="konten"></div>
@@ -317,6 +313,11 @@ function render(data) {
     });
 
     if (!kartuList.length) return;
+
+    // Tombol kembali ke halaman utama di pelajaran terakhir (tab yang sama)
+    const home = el('a', 'tombol-home', 'Kembali ke halaman utama');
+    home.href = 'https://afhimna.github.io/home';
+    kartuList[kartuList.length - 1].appendChild(home);
 
     // Titik navigasi (disembunyikan jika pelajaran banyak)
     const titik = document.getElementById('titik');
