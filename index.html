@@ -62,6 +62,28 @@ body {
     cursor: pointer;
 }
 
+/* Tombol halaman utama */
+#home {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--text);
+    font-size: 20px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#home:active { opacity: 0.6; }
+
 /* Judul */
 .judul {
     text-align: center;
@@ -204,7 +226,7 @@ body {
 /* Cetak: tampilkan semua pelajaran */
 @media print {
     body { background: #fff !important; color: #000; padding-bottom: 20px; }
-    #tema, #nav { display: none !important; }
+    #tema, #nav, #home { display: none !important; }
     .kartu { display: block !important; break-inside: avoid; margin-bottom: 20px; animation: none; }
 }
 </style>
@@ -212,6 +234,7 @@ body {
 
 <body>
 
+<a id="home" href="https://afhimna.github.io/home" aria-label="Kembali ke halaman utama">🏠</a>
 <button id="tema" aria-label="Ganti mode terang/gelap">🌙</button>
 
 <div class="container" id="konten"></div>
